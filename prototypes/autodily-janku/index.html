@@ -28,7 +28,7 @@
 
       * { box-sizing: border-box; }
       body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
-      button, input { font: inherit; }
+      button, input, select { font: inherit; }
       button { cursor: pointer; }
       .app { min-height: 100vh; }
       .sidebar {
@@ -144,9 +144,12 @@
       .qty { min-width: 14px; color: #4b5563; font-size: 14px; text-align: center; }
       .remove { margin-left: 4px; border: 0 !important; color: #95635f !important; font-size: 16px !important; }
       .cart-summary { border-top: 1px solid #e5e7eb; padding: 13px 17px 16px; }
-      .summary-row { display: flex; justify-content: space-between; margin: 7px 0; color: #4b5563; font-size: 14px; }
+      .summary-row { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0; color: #4b5563; font-size: 14px; }
       .summary-row.total { margin-top: 12px; color: var(--ink); font-size: 16px; font-weight: 700; }
       .vat-note { margin-top: 4px; color: #4b5563; font-size: 14px; text-align: right; }
+      .payment-label { display: block; margin-top: 16px; font-size: 14px; font-weight: 700; }
+      .payment-select { width: 100%; min-height: 44px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; background: #fff; color: var(--ink); }
+      .payment-select:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
       .checkout { width: 100%; margin-top: 14px; min-height: 43px; font-size: 16px; }
       .cart-footnote { margin: 9px 2px 0; color: #4b5563; font-size: 14px; line-height: 1.45; text-align: center; }
       .empty-cart { padding: 25px 10px; color: var(--muted); font-size: 14px; text-align: center; }
@@ -155,7 +158,7 @@
       .receipt-content { padding: 20px; }
       .receipt-content h2 { margin: 0 0 6px; font-size: 19px; }
       .receipt-note { color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px; font-size: 14px; line-height: 1.5; }
-      .receipt-meta { margin: 16px 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .receipt-meta { margin: 16px 0; color: var(--muted); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
       .receipt-items { width: 100%; }
       .receipt-items td { padding: 10px 0; overflow-wrap: anywhere; }
       .receipt-items td:last-child { text-align: right; white-space: nowrap; }
@@ -342,10 +345,17 @@
                 <div class="card-head"><div><div class="card-title">Aktuální účtenka</div><div class="card-caption" id="receipt-number">Demo stvrzenka #DEMO-001 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
                 <div class="cart-lines" id="cart-lines"></div>
                 <div class="cart-summary">
-                  <div class="summary-row"><span>Mezisoučet</span><span id="subtotal"></span></div>
-                  <div class="summary-row"><span>DPH</span><span>v cenách</span></div>
+                  <div class="summary-row"><span>Základ DPH 21 %</span><span id="vat-base"></span></div>
+                  <div class="summary-row"><span>DPH 21 %</span><span id="vat-amount"></span></div>
                   <div class="summary-row total"><span>Celkem</span><span id="total"></span></div>
-                  <div class="vat-note">Orientační částka · demo</div>
+                  <div class="vat-note">Ceny včetně DPH · demo</div>
+                  <label class="payment-label" for="payment-method">Způsob platby pro demo stvrzenku</label>
+                  <select class="payment-select" id="payment-method" required>
+                    <option value="">Vyberte způsob platby</option>
+                    <option value="Hotově">Hotově</option>
+                    <option value="Kartou">Kartou</option>
+                    <option value="QR kódem">QR kódem</option>
+                  </select>
                   <button class="button primary checkout" type="button" id="preview-receipt">Vytvořit demo stvrzenku</button>
                   <button class="button checkout" type="button" id="checkout">Přejít k platbě <span aria-hidden="true">→</span></button>
                   <p class="cart-footnote">Po potvrzení platby by aplikace předala tržbu EET Gateway s idempotentním klíčem.</p>
@@ -445,8 +455,11 @@
       <div class="receipt-content">
         <h2 id="receipt-title">Náhled stvrzenky</h2>
         <div class="receipt-note"><strong>DEMO – NEPLATNÝ DOKLAD.</strong> Platba ani odeslání do EET neproběhly. Údaje se nikam neukládají.</div>
-        <div class="receipt-meta"><strong>Autodíly Janků · ukázka</strong><br><span id="preview-number"></span><br><span id="preview-time"></span></div>
+        <div class="receipt-meta"><strong>Prodávající: Martin Janků · Autodíly Janků</strong><br>náměstí Jiřího z Poděbrad 59<br>262 03 Nový Knín<br>IČO: 47056371<br>DIČ: CZ7105250438<br>Telefon: 318 593 380<br>E-mail: autodilyjanku@volny.cz</div>
+        <div class="receipt-meta"><span id="preview-number"></span><br><span id="preview-time"></span><br><span id="preview-payment"></span></div>
         <table class="receipt-items" aria-label="Položky stvrzenky"><tbody id="receipt-items"></tbody></table>
+        <div class="summary-row"><span>Základ DPH 21 %</span><span id="receipt-vat-base"></span></div>
+        <div class="summary-row"><span>DPH 21 %</span><span id="receipt-vat-amount"></span></div>
         <div class="receipt-total"><span>Celkem</span><span id="receipt-total"></span></div>
       </div>
       <div class="receipt-actions"><button class="button" type="button" id="close-receipt">Zavřít</button><button class="button primary" type="button" id="print-receipt">Vytisknout náhled</button></div>
@@ -462,17 +475,26 @@
       ];
       const cart = new Map([["tire", 1], ["service", 1]]);
       const money = (amount) => `${new Intl.NumberFormat("cs-CZ").format(amount)} Kč`;
+      const moneyCents = (amount) => `${new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount / 100)} Kč`;
       const itemCountLabel = (count) => `${count} ${count === 1 ? "položka" : count >= 2 && count <= 4 ? "položky" : "položek"}`;
       const productList = document.querySelector("#product-list");
       const cartLines = document.querySelector("#cart-lines");
       const search = document.querySelector("#product-search");
       const toast = document.querySelector("#toast");
       const receiptDialog = document.querySelector("#receipt-dialog");
+      const paymentMethod = document.querySelector("#payment-method");
       let receiptSequence = 1;
       let toastTimer;
 
       function receiptId() {
         return `DEMO-${String(receiptSequence).padStart(3, "0")}`;
+      }
+
+      function cartAmounts() {
+        const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find((product) => product.id === id).price * quantity, 0);
+        const grossCents = total * 100;
+        const baseCents = Math.round(grossCents * 100 / 121);
+        return { total, baseCents, vatCents: grossCents - baseCents };
       }
 
       function showToast(message) {
@@ -501,7 +523,7 @@
 
       function renderCart() {
         const entries = [...cart.entries()];
-        const total = entries.reduce((sum, [id, quantity]) => sum + products.find((product) => product.id === id).price * quantity, 0);
+        const { total, baseCents, vatCents } = cartAmounts();
         cartLines.innerHTML = entries.length
           ? entries.map(([id, quantity]) => {
             const product = products.find((item) => item.id === id);
@@ -512,7 +534,8 @@
             </div>`;
           }).join("")
           : '<div class="empty-cart">Účtenka je prázdná.<br>Přidejte položku z katalogu.</div>';
-        document.querySelector("#subtotal").textContent = money(total);
+        document.querySelector("#vat-base").textContent = moneyCents(baseCents);
+        document.querySelector("#vat-amount").textContent = moneyCents(vatCents);
         document.querySelector("#total").textContent = money(total);
         document.querySelector("#checkout").disabled = entries.length === 0;
         document.querySelector("#preview-receipt").disabled = entries.length === 0;
@@ -559,12 +582,14 @@
       });
       document.querySelector("#clear-sale").addEventListener("click", () => {
         cart.clear();
+        paymentMethod.value = "";
         renderCart();
         showToast("Ukázková účtenka byla vyprázdněna.");
       });
       document.querySelector("#new-receipt").addEventListener("click", () => {
         if (cart.size && !window.confirm("Rozpracovaná demo účtenka bude vymazána. Vytvořit novou stvrzenku?")) return;
         cart.clear();
+        paymentMethod.value = "";
         receiptSequence += 1;
         document.querySelector("#receipt-number").textContent = `Demo stvrzenka #${receiptId()} · rozpracováno`;
         document.querySelector(".customer-icon").textContent = "—";
@@ -577,6 +602,7 @@
         showToast("Nová demo stvrzenka je připravena. Přidejte položky.");
       });
       document.querySelector("#preview-receipt").addEventListener("click", () => {
+        if (!paymentMethod.reportValidity()) return;
         const items = document.querySelector("#receipt-items");
         items.replaceChildren();
         for (const [id, quantity] of cart) {
@@ -587,7 +613,11 @@
         }
         document.querySelector("#preview-number").textContent = `Číslo: ${receiptId()}`;
         document.querySelector("#preview-time").textContent = `Vytvořeno: ${new Date().toLocaleString("cs-CZ")}`;
-        document.querySelector("#receipt-total").textContent = document.querySelector("#total").textContent;
+        document.querySelector("#preview-payment").textContent = `Zvolený způsob platby (demo): ${paymentMethod.value}`;
+        const { total, baseCents, vatCents } = cartAmounts();
+        document.querySelector("#receipt-vat-base").textContent = moneyCents(baseCents);
+        document.querySelector("#receipt-vat-amount").textContent = moneyCents(vatCents);
+        document.querySelector("#receipt-total").textContent = money(total);
         receiptDialog.showModal();
       });
       document.querySelector("#close-receipt").addEventListener("click", () => receiptDialog.close());
@@ -601,6 +631,7 @@
       document.querySelector("#create-sale").addEventListener("click", () => {
         if (cart.size && !window.confirm("Rozpracovaná demo účtenka bude nahrazena položkami zakázky. Pokračovat?")) return;
         cart.clear();
+        paymentMethod.value = "";
         cart.set("tire", 2);
         cart.set("service", 1);
         document.querySelector(".customer-icon").textContent = "PN";

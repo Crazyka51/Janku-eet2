@@ -2,7 +2,7 @@
 
 Samostatný klikací návrh tří částí provozního rozhraní: pultový prodej, detail servisní zakázky a fronta EET. Používá pouze ukázková data, nemá backend a nic neodesílá ani neukládá.
 
-V prodeji lze založit novou demo stvrzenku, přidat položky a zobrazit nebo vytisknout její náhled. Náhled je označen jako neplatný doklad, nepředstavuje platbu ani evidenci EET a po obnovení stránky se rozpracovaná data ztratí.
+V prodeji lze založit novou demo stvrzenku, přidat položky, zvolit způsob platby a zobrazit nebo vytisknout její náhled. Ukázkové ceny zahrnují DPH 21 %; základ a daň se počítají z celkové ceny a zaokrouhlují na haléře. Náhled je označen jako neplatný doklad, nepředstavuje platbu ani evidenci EET a po obnovení stránky se rozpracovaná data ztratí.
 
 Spuštění z kořene repozitáře:
 
