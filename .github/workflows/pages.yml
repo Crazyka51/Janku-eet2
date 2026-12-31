@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/pages.yml"
-      - "prototypes/autodily-janku/**"
+      - "prototypes/autodily-janku/index.html"
   workflow_dispatch:
 
 permissions:
