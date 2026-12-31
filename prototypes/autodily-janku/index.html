@@ -117,21 +117,15 @@
       .tag-button:hover { border-color: #f59e0b; color: var(--forest); }
       .product-list { display: grid; }
       .product {
-        display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; align-items: center; gap: 11px;
+        display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 11px;
         border-bottom: 1px solid #e5e7eb; padding: 12px 16px;
       }
       .product:last-child { border-bottom: 0; }
       .product-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 9px; background: #fff7ed; color: #9a3412; font-size: 14px; font-weight: 700; }
       .product-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
       .product-meta { margin-top: 3px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
-      .stock { color: var(--green); font-size: 14px; white-space: nowrap; }
       .price { min-width: 84px; text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
       .product-list .empty { padding: 23px; color: var(--muted); font-size: 16px; text-align: center; }
-      .customer-row { display: flex; align-items: center; gap: 11px; padding: 14px 17px; }
-      .customer-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #fff7ed; color: #9a3412; font-size: 14px; font-weight: 700; }
-      .customer-name { font-size: 16px; font-weight: 700; }
-      .customer-meta { margin-top: 3px; color: var(--muted); font-size: 14px; }
-      .customer-row .button { margin-left: auto; }
       .cart { position: sticky; top: 18px; overflow: hidden; }
       .cart-lines { padding: 2px 17px; }
       .cart-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; border-bottom: 1px solid #e5e7eb; padding: 14px 0; }
@@ -255,7 +249,6 @@
         .page-heading { margin-bottom: 17px; }
         .date { display: none; }
         .product { grid-template-columns: 48px minmax(0,1fr) auto; }
-        .stock { display: none; }
       }
       @media (max-width: 440px) {
         .topbar { height: auto; min-height: 48px; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
@@ -298,8 +291,8 @@
             <div class="register-value"><span class="online-dot"></span> Pult · Nový Knín</div>
           </div>
           <div class="user">
-            <div class="avatar">MK</div>
-            <div><div class="user-name">Martin K.</div><div class="user-role">Obsluha prodejny</div></div>
+            <div class="avatar">MJ</div>
+            <div><div class="user-name">Martin Janků</div><div class="user-role">Vedoucí prodejny</div></div>
           </div>
         </div>
       </aside>
@@ -316,7 +309,7 @@
               <div><div class="eyebrow">Pultový prodej</div><h1 id="sale-title">Nový prodej</h1><p class="subtitle">Najděte díl nebo službu a přidejte ji na účtenku.</p></div>
               <div class="heading-actions"><button class="button" type="button" id="clear-sale">Zrušit prodej</button><button class="button primary" type="button" id="new-receipt">+ Nová stvrzenka</button></div>
             </div>
-            <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázkový prototyp.</strong> Položky, ceny i stav EET jsou smyšlené. Tato stránka není připojená ke skladu, platebnímu terminálu ani EET Gateway.</div></div>
+            <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázkový prototyp.</strong> Položky, ceny i stav EET jsou smyšlené. Tato stránka není připojená k platebnímu terminálu ani EET Gateway.</div></div>
             <div class="sale-layout">
               <div class="sale-left">
                 <div class="card">
@@ -330,15 +323,8 @@
                       <button class="tag-button" type="button" data-query="přezutí">Služby</button>
                     </div>
                   </div>
-                  <div class="card-head"><div><div class="card-title">Doporučené položky</div><div class="card-caption">Demo katalog · dostupnost není ověřena</div></div><span class="card-caption" id="product-count"></span></div>
+                  <div class="card-head"><div><div class="card-title">Doporučené položky</div><div class="card-caption">Demo katalog</div></div><span class="card-caption" id="product-count"></span></div>
                   <div class="product-list" id="product-list"></div>
-                </div>
-                <div class="card">
-                  <div class="card-head"><div><div class="card-title">Zákazník</div><div class="card-caption">Přiřaďte zákazníka nebo pokračujte bez něj</div></div></div>
-                  <div class="customer-row">
-                    <div class="customer-icon">PN</div><div><div class="customer-name">Petr Novotný</div><div class="customer-meta">Škoda Octavia · 1AB 2345</div></div>
-                    <button class="button small" type="button" id="change-customer">Změnit</button>
-                  </div>
                 </div>
               </div>
               <aside class="card cart" aria-label="Aktuální účtenka">
@@ -407,7 +393,7 @@
                   <div><div class="info-label">TELEFON</div><div class="info-value">+420 602 123 456</div></div>
                   <div><div class="info-label">PŘÍJEM VOZIDLA</div><div class="info-value">31. 12. 2026 · 08:15</div></div>
                   <div><div class="info-label">PLÁNOVANÉ DOKONČENÍ</div><div class="info-value">31. 12. 2026 · 10:30</div></div>
-                  <div><div class="info-label">PŘIJAL</div><div class="info-value">Martin K.</div></div>
+                  <div><div class="info-label">PŘIJAL</div><div class="info-value">Martin Janků</div></div>
                 </div>
                 <div class="side-total"><span>Stav zakázky</span><span class="status pending">V práci</span></div>
                 <div style="padding:0 17px 16px"><button class="button" type="button" style="width:100%" id="create-sale">Převést do prodeje</button></div>
@@ -447,7 +433,7 @@
             </div>
             <p class="page-footer">Gateway tržbu uchovává a řídí opakované odeslání. Obsluha nemá při výpadku vytvářet duplicitní prodej.</p>
           </section>
-          <p class="page-footer">Návrhový prototyp · žádné reálné osobní, skladové ani platební údaje</p>
+          <p class="page-footer">Návrhový prototyp · žádné reálné osobní ani platební údaje</p>
         </div>
       </main>
     </div>
@@ -467,11 +453,11 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       const products = [
-        { id: "tire", code: "BAR-POL5-2055516", name: "Pneumatika Barum Polaris 5", detail: "205/55 R16 · zimní · 91H", price: 1890, stock: "Skladem 4 ks", icon: "PNEU" },
-        { id: "oil", code: "MOB-ESP-5W30", name: "Motorový olej Mobil 1 ESP", detail: "5W-30 · 1 l", price: 349, stock: "Skladem 8 ks", icon: "OLEJ" },
-        { id: "brakes", code: "ATE-PAD-001", name: "Brzdové destičky ATE", detail: "Přední náprava · sada", price: 1640, stock: "Skladem 2 ks", icon: "BRZ" },
-        { id: "service", code: "SRV-PREZ-OS", name: "Přezutí a vyvážení kol", detail: "Pneuservis · osobní vůz · kompletní sada", price: 1200, stock: "Služba", icon: "SERV" },
-        { id: "filter", code: "MANN-CUK-26009", name: "Kabinový filtr MANN", detail: "Filtrace s aktivním uhlím", price: 620, stock: "Do 24 hodin", icon: "FILTR" },
+        { id: "tire", code: "BAR-POL5-2055516", name: "Pneumatika Barum Polaris 5", detail: "205/55 R16 · zimní · 91H", price: 1890, icon: "PNEU" },
+        { id: "oil", code: "MOB-ESP-5W30", name: "Motorový olej Mobil 1 ESP", detail: "5W-30 · 1 l", price: 349, icon: "OLEJ" },
+        { id: "brakes", code: "ATE-PAD-001", name: "Brzdové destičky ATE", detail: "Přední náprava · sada", price: 1640, icon: "BRZ" },
+        { id: "service", code: "SRV-PREZ-OS", name: "Přezutí a vyvážení kol", detail: "Pneuservis · osobní vůz · kompletní sada", price: 1200, icon: "SERV" },
+        { id: "filter", code: "MANN-CUK-26009", name: "Kabinový filtr MANN", detail: "Filtrace s aktivním uhlím", price: 620, icon: "FILTR" },
       ];
       const cart = new Map([["tire", 1], ["service", 1]]);
       const money = (amount) => `${new Intl.NumberFormat("cs-CZ").format(amount)} Kč`;
@@ -515,7 +501,6 @@
             <div class="product">
               <div class="product-icon">${product.icon}</div>
               <div><div class="product-name">${product.name}</div><div class="product-meta">${product.detail} · ${product.code}</div></div>
-              <div class="stock">${product.stock}</div>
               <div class="price">${money(product.price)}<br><button class="button small" type="button" data-add="${product.id}" aria-label="Přidat ${product.name}">Přidat +</button></div>
             </div>`).join("")
           : '<div class="empty">Nic jsme nenašli. Zkuste jiný název, kód nebo rozměr.</div>';
@@ -592,9 +577,6 @@
         paymentMethod.value = "";
         receiptSequence += 1;
         document.querySelector("#receipt-number").textContent = `Demo stvrzenka #${receiptId()} · rozpracováno`;
-        document.querySelector(".customer-icon").textContent = "—";
-        document.querySelector(".customer-name").textContent = "Bez zákazníka";
-        document.querySelector(".customer-meta").textContent = "Zákazník není přiřazen";
         search.value = "";
         renderProducts();
         renderCart();
@@ -625,18 +607,14 @@
       document.querySelector("#checkout").addEventListener("click", () => {
         showToast("Demo režim: žádná platba ani odeslání EET neproběhlo.");
       });
-      document.querySelector("#change-customer").addEventListener("click", () => showToast("Výběr zákazníka by se napojil na evidenci zákazníků."));
       document.querySelector("#finish-job").addEventListener("click", () => showToast("Demo režim: stav zakázky nebyl změněn."));
-      document.querySelector("#add-job-item").addEventListener("click", () => showToast("Výběr položky by se načetl z katalogu a skladu."));
+      document.querySelector("#add-job-item").addEventListener("click", () => showToast("Výběr položky by se načetl z katalogu."));
       document.querySelector("#create-sale").addEventListener("click", () => {
         if (cart.size && !window.confirm("Rozpracovaná demo účtenka bude nahrazena položkami zakázky. Pokračovat?")) return;
         cart.clear();
         paymentMethod.value = "";
         cart.set("tire", 2);
         cart.set("service", 1);
-        document.querySelector(".customer-icon").textContent = "PN";
-        document.querySelector(".customer-name").textContent = "Petr Novotný";
-        document.querySelector(".customer-meta").textContent = "Škoda Octavia · 1AB 2345";
         renderCart();
         setPage("sale");
         showToast("Předběžné položky zakázky vloženy do demo účtenky.");

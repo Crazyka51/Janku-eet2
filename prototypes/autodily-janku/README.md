@@ -10,7 +10,7 @@ Spuštění z kořene repozitáře:
 python3 -m http.server 4173 --directory prototypes/autodily-janku
 ```
 
-Pak otevřete <http://localhost:4173>. Prototyp je záměrně oddělený od gateway: skutečná aplikace by potřebovala napojení na sklad, zákazníky, zakázky a platby; EET Gateway pokrývá pouze validaci, evidenci a bezpečné odeslání tržby.
+Pak otevřete <http://localhost:4173>. Prototyp je záměrně oddělený od gateway: skutečná aplikace by potřebovala řešit zákazníky, zakázky a platby; EET Gateway pokrývá pouze validaci, evidenci a bezpečné odeslání tržby.
 
 ## GitHub Pages
 
