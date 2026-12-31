@@ -101,10 +101,13 @@
       .notice-mark { display: grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border-radius: 50%; background: #f7e4be; font-size: 14px; font-weight: 700; }
       .card { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 2px 7px #0f172a08; }
       .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e5e7eb; padding: 15px 17px; }
-      .card-title { font-size: 16px; font-weight: 700; }
+      .card-title { margin: 0; font-size: 16px; font-weight: 700; }
       .card-caption { margin-top: 4px; color: var(--muted); font-size: 14px; }
-      .sale-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(315px, .8fr); align-items: start; gap: 18px; }
+      .sale-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(315px, .8fr); align-items: start; gap: 28px; }
       .sale-left { display: grid; gap: 16px; }
+      .catalog-panel { overflow: hidden; border-top: 4px solid #64748b; }
+      .catalog-panel > .card-head { background: #f1f5f9; }
+      .catalog-panel .card-title, .cart .card-title { font-size: 18px; }
       .search-wrap { position: relative; padding: 16px 17px; }
       .search-icon { position: absolute; top: 28px; left: 30px; color: #4b5563; font-size: 16px; }
       .search {
@@ -126,7 +129,8 @@
       .product-meta { margin-top: 3px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
       .price { min-width: 84px; text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
       .product-list .empty { padding: 23px; color: var(--muted); font-size: 16px; text-align: center; }
-      .cart { position: sticky; top: 18px; overflow: hidden; }
+      .cart { position: sticky; top: 18px; overflow: hidden; border-color: #f6c76b; border-top: 4px solid #f59e0b; box-shadow: 0 6px 20px #92400e14; }
+      .cart > .card-head { background: #fffbeb; border-bottom-color: #f6c76b; }
       .cart-lines { padding: 2px 17px; }
       .cart-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; border-bottom: 1px solid #e5e7eb; padding: 14px 0; }
       .cart-line:last-child { border-bottom: 0; }
@@ -230,7 +234,9 @@
         .main { margin-left: 206px; }
         .content { padding-right: 22px; padding-left: 22px; }
         .topbar { padding: 0 22px; }
-        .sale-layout, .job-grid { grid-template-columns: 1fr; gap: 12px; }
+        .sale-layout, .job-grid { grid-template-columns: 1fr; }
+        .sale-layout { gap: 24px; }
+        .job-grid { gap: 12px; }
         .cart { position: static; }
         .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
       }
@@ -312,7 +318,8 @@
             <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázkový prototyp.</strong> Položky, ceny i stav EET jsou smyšlené. Tato stránka není připojená k platebnímu terminálu ani EET Gateway.</div></div>
             <div class="sale-layout">
               <div class="sale-left">
-                <div class="card">
+                <section class="card catalog-panel" aria-labelledby="catalog-title">
+                  <div class="card-head"><div><h2 class="card-title" id="catalog-title">Položky k prodeji</h2><div class="card-caption">Vyhledejte a přidejte položky do účtenky</div></div><span class="card-caption" id="product-count"></span></div>
                   <div class="search-wrap">
                     <label class="search-icon" for="product-search" aria-label="Hledat">⌕</label>
                     <input class="search" id="product-search" type="search" placeholder="Název, kód nebo rozměr…" autocomplete="off">
@@ -323,12 +330,11 @@
                       <button class="tag-button" type="button" data-query="přezutí">Služby</button>
                     </div>
                   </div>
-                  <div class="card-head"><div><div class="card-title">Doporučené položky</div><div class="card-caption">Demo katalog</div></div><span class="card-caption" id="product-count"></span></div>
                   <div class="product-list" id="product-list"></div>
-                </div>
+                </section>
               </div>
               <aside class="card cart" aria-label="Aktuální účtenka">
-                <div class="card-head"><div><div class="card-title">Aktuální účtenka</div><div class="card-caption" id="receipt-number">Demo stvrzenka #DEMO-001 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
+                <div class="card-head"><div><h2 class="card-title">Aktuální účtenka</h2><div class="card-caption" id="receipt-number">Demo stvrzenka #DEMO-001 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
                 <div class="cart-lines" id="cart-lines"></div>
                 <div class="cart-summary">
                   <div class="summary-row"><span>Základ DPH 21 %</span><span id="vat-base"></span></div>
