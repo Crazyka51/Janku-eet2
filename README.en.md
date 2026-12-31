@@ -19,6 +19,13 @@ It takes a sale in any common shape, turns it into a valid data message, signs i
 returns one consistent result. Every sale is stored first, so a network outage or a crashed
 process loses nothing, and the gateway resends safely after a failure.
 
+## Project origin
+
+The technical foundation of this repository is based on the original
+[hospodskej-cz/eet-2-0](https://github.com/hospodskej-cz/eet-2-0) project, released under the MIT
+license. This repository adds a prototype interface for Autodíly Janků. The upstream project is
+independent; its authors do not endorse this adaptation or the Janků business.
+
 How to plug it into your own software:
 
 - an **HTTP service** (Docker, standalone binary) with OpenAPI 3.1 for PHP, Python, .NET, Java

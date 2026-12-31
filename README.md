@@ -17,6 +17,13 @@ Open-source (MIT) brána pro odesílání tržeb do **EET 2.0** (Finanční spr�
 datovou zprávu, podepíše, odešle a vrátí jednotnou odpověď. Každou tržbu nejdřív uloží, takže
 výpadek sítě ani pád procesu nic neztratí. Po výpadku tržby bezpečně doposílá.
 
+## Původ projektu
+
+Technický základ tohoto repozitáře vychází z původního projektu
+[hospodskej-cz/eet-2-0](https://github.com/hospodskej-cz/eet-2-0), vydaného pod licencí MIT.
+Tento repozitář k němu přidává prototyp rozhraní pro Autodíly Janků. Původní projekt je samostatný
+a jeho autoři toto přizpůsobení ani provozovnu Janků neschvalují.
+
 Jak ji zapojit do vlastního softwaru:
 
 - **HTTP služba** (Docker, samostatná binárka) s OpenAPI 3.1 pro PHP, Python, .NET, Javu a cokoli
