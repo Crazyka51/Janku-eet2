@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172622">
+    <link rel="icon" href="data:,">
+    <title>Autodíly Janků — pokladní prototyp</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #19241f;
+        --muted: #718078;
+        --line: #e5eae6;
+        --paper: #f5f7f5;
+        --white: #fff;
+        --forest: #193c31;
+        --forest-2: #285544;
+        --lime: #d4f06c;
+        --amber: #a15c0b;
+        --amber-bg: #fff3dc;
+        --red: #a7332c;
+        --red-bg: #fff0ed;
+        --green: #286a46;
+        --green-bg: #eaf6ee;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .app { min-height: 100vh; }
+      .sidebar {
+        position: fixed; inset: 0 auto 0 0; z-index: 3; display: flex; width: 244px;
+        flex-direction: column; padding: 24px 16px 16px; background: var(--forest); color: #f5f7f3;
+      }
+      .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 28px; }
+      .brand-mark {
+        display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px;
+        background: var(--lime); color: var(--forest); font-size: 13px; font-weight: 900; letter-spacing: -.06em;
+      }
+      .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .035em; }
+      .brand-sub { margin-top: 3px; color: #bac9c0; font-size: 10px; letter-spacing: .13em; }
+      .nav-label { padding: 0 10px 9px; color: #9fb2a7; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+      .nav { display: grid; gap: 5px; }
+      .nav button {
+        display: flex; width: 100%; align-items: center; gap: 12px; border: 0; border-radius: 9px;
+        padding: 11px 12px; background: transparent; color: #d1ded6; text-align: left; font-size: 13px;
+      }
+      .nav button:hover { background: #ffffff12; color: #fff; }
+      .nav button[aria-current="page"] { background: #ffffff1a; color: #fff; font-weight: 700; }
+      .nav-icon {
+        display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #a4b7aa66;
+        border-radius: 6px; color: #d4f06c; font-size: 10px; font-weight: 800;
+      }
+      .nav-count { margin-left: auto; border-radius: 99px; padding: 2px 7px; background: #f1bc5b; color: #382710; font-size: 10px; font-weight: 800; }
+      .sidebar-bottom { margin-top: auto; }
+      .register-card { margin: 14px 3px; border: 1px solid #ffffff20; border-radius: 10px; padding: 12px; background: #ffffff0a; }
+      .register-title { color: #aebfb5; font-size: 10px; }
+      .register-value { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 12px; font-weight: 700; }
+      .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #8fe19c; box-shadow: 0 0 0 3px #8fe19c22; }
+      .user { display: flex; align-items: center; gap: 10px; border-top: 1px solid #ffffff1c; padding: 15px 5px 2px; }
+      .avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #d8e7dd; color: var(--forest); font-size: 11px; font-weight: 800; }
+      .user-name { font-size: 12px; font-weight: 700; }
+      .user-role { margin-top: 2px; color: #aebfb5; font-size: 10px; }
+
+      .main { min-height: 100vh; margin-left: 244px; }
+      .topbar {
+        display: flex; height: 62px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line);
+        padding: 0 34px; background: #fff;
+      }
+      .crumb { color: var(--muted); font-size: 12px; }
+      .top-actions { display: flex; align-items: center; gap: 18px; }
+      .demo-label { border: 1px solid #f2d39b; border-radius: 99px; padding: 6px 10px; background: #fff8e9; color: #83500e; font-size: 10px; font-weight: 750; }
+      .date { color: #536159; font-size: 12px; }
+      .content { width: min(1440px, 100%); margin: 0 auto; padding: 30px 34px 46px; }
+      .page { display: none; }
+      .page.active { display: block; }
+      .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+      .eyebrow { margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.045em; line-height: 1.12; }
+      .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+      .button {
+        display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid var(--line); border-radius: 8px; padding: 0 13px; background: #fff; color: var(--ink);
+        font-size: 12px; font-weight: 700; white-space: nowrap;
+      }
+      .button:hover { border-color: #bdc9c1; background: #fbfcfb; }
+      .button.primary { border-color: var(--forest); background: var(--forest); color: #fff; }
+      .button.primary:hover { background: var(--forest-2); }
+      .button.lime { border-color: var(--lime); background: var(--lime); color: #203326; }
+      .button.small { min-height: 30px; padding: 0 9px; font-size: 11px; }
+      .button:disabled { cursor: not-allowed; opacity: .55; }
+      .notice {
+        display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; border: 1px solid #ead7ae;
+        border-radius: 9px; padding: 11px 13px; background: #fff9ec; color: #754a12; font-size: 11px; line-height: 1.55;
+      }
+      .notice strong { color: #51340e; }
+      .notice-mark { display: grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border-radius: 50%; background: #f7e4be; font-size: 11px; font-weight: 900; }
+      .card { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 2px 7px #17262208; }
+      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0ed; padding: 15px 17px; }
+      .card-title { font-size: 13px; font-weight: 800; }
+      .card-caption { margin-top: 4px; color: var(--muted); font-size: 11px; }
+      .sale-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(315px, .8fr); align-items: start; gap: 18px; }
+      .sale-left { display: grid; gap: 16px; }
+      .search-wrap { position: relative; padding: 16px 17px; }
+      .search-icon { position: absolute; top: 28px; left: 30px; color: #849188; font-size: 15px; }
+      .search {
+        width: 100%; height: 44px; border: 1px solid #dce3dd; border-radius: 8px; outline: 0;
+        padding: 0 13px 0 39px; color: var(--ink); font-size: 13px;
+      }
+      .search:focus { border-color: #7d9c87; box-shadow: 0 0 0 3px #315e4515; }
+      .quick-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+      .tag-button { border: 1px solid #e5eae6; border-radius: 99px; padding: 5px 9px; background: #fff; color: #5d6b62; font-size: 10px; }
+      .tag-button:hover { border-color: #9db3a4; color: var(--forest); }
+      .product-list { display: grid; }
+      .product {
+        display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; align-items: center; gap: 11px;
+        border-bottom: 1px solid #edf0ed; padding: 12px 16px;
+      }
+      .product:last-child { border-bottom: 0; }
+      .product-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #f0f4ef; color: var(--forest-2); font-size: 10px; font-weight: 850; }
+      .product-name { font-size: 12px; font-weight: 750; line-height: 1.35; }
+      .product-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .stock { color: var(--green); font-size: 10px; white-space: nowrap; }
+      .price { min-width: 84px; text-align: right; font-size: 12px; font-weight: 800; white-space: nowrap; }
+      .product-list .empty { padding: 23px; color: var(--muted); font-size: 12px; text-align: center; }
+      .customer-row { display: flex; align-items: center; gap: 11px; padding: 14px 17px; }
+      .customer-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #edf3ee; color: var(--forest); font-size: 11px; font-weight: 800; }
+      .customer-name { font-size: 12px; font-weight: 750; }
+      .customer-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .customer-row .button { margin-left: auto; }
+      .cart { position: sticky; top: 18px; overflow: hidden; }
+      .cart-lines { padding: 2px 17px; }
+      .cart-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; border-bottom: 1px solid #edf0ed; padding: 14px 0; }
+      .cart-line:last-child { border-bottom: 0; }
+      .cart-item { font-size: 12px; font-weight: 700; line-height: 1.4; }
+      .cart-sub { color: var(--muted); font-size: 10px; }
+      .cart-price { font-size: 12px; font-weight: 800; text-align: right; white-space: nowrap; }
+      .qty-controls { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+      .qty-controls button { width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); font-size: 13px; line-height: 1; }
+      .qty { min-width: 14px; color: #56635b; font-size: 11px; text-align: center; }
+      .remove { margin-left: 4px; border: 0 !important; color: #95635f !important; font-size: 12px !important; }
+      .cart-summary { border-top: 1px solid #edf0ed; padding: 13px 17px 16px; }
+      .summary-row { display: flex; justify-content: space-between; margin: 7px 0; color: #69776e; font-size: 11px; }
+      .summary-row.total { margin-top: 12px; color: var(--ink); font-size: 15px; font-weight: 850; }
+      .vat-note { margin-top: 4px; color: #869189; font-size: 9px; text-align: right; }
+      .checkout { width: 100%; margin-top: 14px; min-height: 43px; font-size: 12px; }
+      .cart-footnote { margin: 9px 2px 0; color: #7b887f; font-size: 9px; line-height: 1.45; text-align: center; }
+      .empty-cart { padding: 25px 10px; color: var(--muted); font-size: 11px; text-align: center; }
+
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+      .stat { padding: 14px 16px; }
+      .stat-label { color: var(--muted); font-size: 10px; }
+      .stat-value { margin-top: 7px; font-size: 23px; font-weight: 850; letter-spacing: -.04em; }
+      .stat-detail { margin-top: 4px; color: var(--muted); font-size: 10px; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; text-align: left; }
+      th { padding: 11px 14px; background: #fafbfa; color: #738078; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+      td { border-top: 1px solid #edf0ed; padding: 13px 14px; font-size: 11px; vertical-align: middle; }
+      .primary-cell { font-weight: 750; }
+      .secondary-cell { margin-top: 4px; color: var(--muted); font-size: 9px; }
+      .status { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 5px 8px; font-size: 9px; font-weight: 800; white-space: nowrap; }
+      .status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+      .status.success { background: var(--green-bg); color: var(--green); }
+      .status.pending { background: var(--amber-bg); color: var(--amber); }
+      .status.error { background: var(--red-bg); color: var(--red); }
+      .status.neutral { background: #eff2f0; color: #5d6962; }
+      .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; }
+      .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+      .filter { border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; background: #fff; color: #66736a; font-size: 10px; }
+      .filter.active { border-color: #b9cbbd; background: #eef4ef; color: var(--forest); font-weight: 750; }
+
+      .back-link { border: 0; padding: 0; background: transparent; color: #607068; font-size: 11px; }
+      .job-top { display: flex; align-items: center; gap: 10px; }
+      .job-id { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; color: #56635b; font-size: 10px; font-weight: 750; }
+      .job-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .72fr); gap: 16px; align-items: start; }
+      .job-main { display: grid; gap: 15px; }
+      .vehicle { display: flex; align-items: center; gap: 13px; padding: 18px; }
+      .vehicle-icon { display: grid; width: 50px; height: 50px; place-items: center; border-radius: 12px; background: #edf3ee; color: var(--forest); font-size: 11px; font-weight: 900; }
+      .vehicle-title { font-size: 15px; font-weight: 800; }
+      .vehicle-meta { margin-top: 5px; color: var(--muted); font-size: 10px; }
+      .plate { margin-left: auto; border: 1px solid #d6ded7; border-radius: 6px; padding: 7px 9px; background: #fafbfa; font-size: 11px; font-weight: 850; letter-spacing: .08em; white-space: nowrap; }
+      .timeline { display: grid; grid-template-columns: repeat(5, 1fr); padding: 19px 17px; }
+      .step { position: relative; color: #99a49c; font-size: 9px; text-align: center; }
+      .step:not(:last-child)::after { position: absolute; top: 8px; left: calc(50% + 11px); width: calc(100% - 22px); height: 2px; background: #e5eae6; content: ""; }
+      .step.done:not(:last-child)::after { background: #8cad96; }
+      .step-dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto 8px; border: 2px solid #dbe2dc; border-radius: 50%; background: white; }
+      .step.done .step-dot { border-color: var(--forest-2); background: var(--forest-2); box-shadow: inset 0 0 0 3px #fff; }
+      .step.current { color: var(--forest); font-weight: 800; }
+      .step.current .step-dot { border-color: #d08c29; background: #fff4df; box-shadow: 0 0 0 3px #f8edda; }
+      .job-lines { padding: 0 17px; }
+      .job-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 14px; border-bottom: 1px solid #edf0ed; padding: 13px 0; }
+      .job-line:last-child { border-bottom: 0; }
+      .job-line-name { font-size: 11px; font-weight: 750; }
+      .job-line-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .job-line-price { font-size: 11px; font-weight: 800; white-space: nowrap; }
+      .info-list { display: grid; gap: 13px; padding: 15px 17px; }
+      .info-label { color: var(--muted); font-size: 9px; }
+      .info-value { margin-top: 4px; font-size: 11px; font-weight: 700; }
+      .side-total { display: flex; justify-content: space-between; border-top: 1px solid #edf0ed; padding: 15px 17px; font-size: 12px; font-weight: 850; }
+      .job-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .job-note { border-left: 3px solid #d9e6da; padding: 2px 0 2px 11px; color: #647168; font-size: 10px; line-height: 1.6; }
+      .page-footer { margin-top: 19px; color: #849087; font-size: 9px; text-align: center; }
+      .toast {
+        position: fixed; right: 22px; bottom: 20px; z-index: 5; max-width: min(390px, calc(100vw - 36px));
+        border: 1px solid #d8e0d9; border-radius: 10px; padding: 12px 15px; background: #fff;
+        box-shadow: 0 12px 32px #1b302522; color: var(--ink); font-size: 11px; line-height: 1.5;
+        opacity: 0; pointer-events: none; transform: translateY(8px); transition: .18s ease;
+      }
+      .toast.show { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 1060px) {
+        .sidebar { width: 206px; }
+        .main { margin-left: 206px; }
+        .content { padding-right: 22px; padding-left: 22px; }
+        .topbar { padding: 0 22px; }
+        .sale-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; }
+        .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      }
+      @media (max-width: 760px) {
+        .sidebar { position: sticky; top: 0; width: 100%; height: auto; padding: 9px 12px; }
+        .brand { padding: 0 2px 9px; }
+        .brand-mark { width: 31px; height: 31px; }
+        .brand-name { font-size: 12px; }
+        .brand-sub { font-size: 9px; }
+        .nav-label, .sidebar-bottom { display: none; }
+        .nav { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; }
+        .nav button { width: auto; flex: 0 0 auto; padding: 8px 9px; font-size: 10px; }
+        .nav-icon { width: 18px; height: 18px; font-size: 8px; }
+        .nav-count { padding: 1px 5px; }
+        .main { margin-left: 0; }
+        .topbar { height: 48px; padding: 0 16px; }
+        .content { padding: 22px 15px 34px; }
+        .sale-layout, .job-grid { grid-template-columns: 1fr; }
+        .cart { position: static; }
+        .page-heading { margin-bottom: 17px; }
+        .date { display: none; }
+        .product { grid-template-columns: 36px minmax(0,1fr) auto; }
+        .stock { display: none; }
+      }
+      @media (max-width: 440px) {
+        .demo-label { padding: 5px 7px; font-size: 9px; }
+        .top-actions { gap: 0; }
+        .page-heading { align-items: center; }
+        .page-heading .button { min-height: 34px; padding: 0 9px; font-size: 10px; }
+        .product { gap: 8px; padding: 11px; }
+        .product-icon { width: 32px; height: 32px; }
+        .price { min-width: auto; font-size: 11px; }
+        .stats { gap: 8px; }
+        .stat { padding: 11px; }
+        .stat-value { font-size: 20px; }
+        .plate { padding: 6px; font-size: 9px; }
+        .vehicle { padding: 13px; }
+        .timeline { padding: 16px 7px; }
+        .step { font-size: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="Hlavní navigace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AJ</div>
+          <div><div class="brand-name">AUTODÍLY JANKŮ</div><div class="brand-sub">PRODEJ · SERVIS</div></div>
+        </div>
+        <div class="nav-label">Provozovna</div>
+        <nav class="nav">
+          <button type="button" data-page="sale" aria-current="page"><span class="nav-icon">01</span> Prodej</button>
+          <button type="button" data-page="job"><span class="nav-icon">02</span> Zakázka</button>
+          <button type="button" data-page="queue"><span class="nav-icon">03</span> Fronta EET <span class="nav-count">2</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="register-card">
+            <div class="register-title">Pokladna</div>
+            <div class="register-value"><span class="online-dot"></span> Pult · Nový Knín</div>
+          </div>
+          <div class="user">
+            <div class="avatar">MK</div>
+            <div><div class="user-name">Martin K.</div><div class="user-role">Obsluha prodejny</div></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="crumb">Provozovna <span aria-hidden="true">/</span> <strong id="crumb-current">Prodej</strong></div>
+          <div class="top-actions"><span class="demo-label">PROTOTYP · DEMO DATA</span><span class="date">Nový Knín · 31. 12. 2026</span></div>
+        </header>
+
+        <div class="content">
+          <section class="page active" id="page-sale" aria-labelledby="sale-title">
+            <div class="page-heading">
+              <div><div class="eyebrow">Pultový prodej</div><h1 id="sale-title">Nový prodej</h1><p class="subtitle">Najděte díl nebo službu a přidejte ji na účtenku.</p></div>
+              <button class="button" type="button" id="clear-sale">Zrušit prodej</button>
+            </div>
+            <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázkový prototyp.</strong> Položky, ceny i stav EET jsou smyšlené. Tato stránka není připojená ke skladu, platebnímu terminálu ani EET Gateway.</div></div>
+            <div class="sale-layout">
+              <div class="sale-left">
+                <div class="card">
+                  <div class="search-wrap">
+                    <label class="search-icon" for="product-search" aria-label="Hledat">⌕</label>
+                    <input class="search" id="product-search" type="search" placeholder="Hledat podle názvu, kódu nebo rozměru…" autocomplete="off">
+                    <div class="quick-tags" aria-label="Rychlé filtry">
+                      <button class="tag-button" type="button" data-query="pneumatika">Pneumatiky</button>
+                      <button class="tag-button" type="button" data-query="olej">Oleje</button>
+                      <button class="tag-button" type="button" data-query="brzdy">Brzdy</button>
+                      <button class="tag-button" type="button" data-query="přezutí">Služby</button>
+                    </div>
+                  </div>
+                  <div class="card-head"><div><div class="card-title">Doporučené položky</div><div class="card-caption">Demo katalog · dostupnost není ověřena</div></div><span class="card-caption" id="product-count"></span></div>
+                  <div class="product-list" id="product-list"></div>
+                </div>
+                <div class="card">
+                  <div class="card-head"><div><div class="card-title">Zákazník</div><div class="card-caption">Přiřaďte zákazníka nebo pokračujte bez něj</div></div></div>
+                  <div class="customer-row">
+                    <div class="customer-icon">PN</div><div><div class="customer-name">Petr Novotný</div><div class="customer-meta">Škoda Octavia · 1AB 2345</div></div>
+                    <button class="button small" type="button" id="change-customer">Změnit</button>
+                  </div>
+                </div>
+              </div>
+              <aside class="card cart" aria-label="Aktuální účtenka">
+                <div class="card-head"><div><div class="card-title">Aktuální účtenka</div><div class="card-caption">Prodej #P-2026-00842 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
+                <div class="cart-lines" id="cart-lines"></div>
+                <div class="cart-summary">
+                  <div class="summary-row"><span>Mezisoučet</span><span id="subtotal"></span></div>
+                  <div class="summary-row"><span>DPH</span><span>v cenách</span></div>
+                  <div class="summary-row total"><span>Celkem</span><span id="total"></span></div>
+                  <div class="vat-note">Orientační částka · demo</div>
+                  <button class="button primary checkout" type="button" id="checkout">Přejít k platbě <span aria-hidden="true">→</span></button>
+                  <p class="cart-footnote">Po potvrzení platby by aplikace předala tržbu EET Gateway s idempotentním klíčem.</p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page" id="page-job" aria-labelledby="job-title">
+            <div class="page-heading">
+              <div><button class="back-link" type="button" data-go="sale">← Zpět na prodej</button><div class="eyebrow" style="margin-top:12px">Autoservis · pneuservis</div><div class="job-top"><h1 id="job-title">Zakázka</h1><span class="job-id">Z-2026-00184</span></div><p class="subtitle">Přezutí, vyvážení a kontrola vozidla zákazníka.</p></div>
+              <button class="button primary" type="button" id="finish-job">Označit jako hotovou</button>
+            </div>
+            <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázková zakázka.</strong> Stavy a vozidlo jsou demo data; prototyp zakázku nikam neukládá.</div></div>
+            <div class="job-grid">
+              <div class="job-main">
+                <div class="card">
+                  <div class="timeline" aria-label="Průběh zakázky">
+                    <div class="step done"><span class="step-dot"></span>Přijato</div>
+                    <div class="step done"><span class="step-dot"></span>Kontrola</div>
+                    <div class="step current"><span class="step-dot"></span>V práci</div>
+                    <div class="step"><span class="step-dot"></span>Hotovo</div>
+                    <div class="step"><span class="step-dot"></span>Předáno</div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="vehicle">
+                    <div class="vehicle-icon">AUTO</div><div><div class="vehicle-title">Škoda Octavia III</div><div class="vehicle-meta">2018 · 1.6 TDI · VIN končí 4K89</div></div><div class="plate">1AB 2345</div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-head"><div><div class="card-title">Práce a položky</div><div class="card-caption">Předběžný rozpis zakázky</div></div><button class="button small" type="button" id="add-job-item">+ Přidat položku</button></div>
+                  <div class="job-lines" id="job-lines">
+                    <div class="job-line"><div><div class="job-line-name">Přezutí kol · osobní vůz</div><div class="job-line-detail">Demontáž, montáž a vyvážení · 4 kola</div></div><div class="job-line-price">1 200 Kč</div></div>
+                    <div class="job-line"><div><div class="job-line-name">Pneumatika Barum Polaris 5</div><div class="job-line-detail">205/55 R16 · 2 ks · zákaznická objednávka</div></div><div class="job-line-price">3 780 Kč</div></div>
+                    <div class="job-line"><div><div class="job-line-name">Kontrola brzd</div><div class="job-line-detail">Vizuální kontrola · bez výměny dílů</div></div><div class="job-line-price">0 Kč</div></div>
+                  </div>
+                  <div class="side-total"><span>Předběžná cena</span><span>4 980 Kč</span></div>
+                </div>
+                <div class="card">
+                  <div class="card-head"><div><div class="card-title">Poznámka k zakázce</div></div></div>
+                  <div class="info-list"><div class="job-note">Zákazník přiveze vlastní druhou sadu kol. Před předáním zkontrolovat tlak a dotáhnout kola momentovým klíčem.</div></div>
+                </div>
+              </div>
+              <aside class="card">
+                <div class="card-head"><div><div class="card-title">Zákazník a termín</div><div class="card-caption">Kontaktní údaje pro zakázku</div></div></div>
+                <div class="info-list">
+                  <div><div class="info-label">ZÁKAZNÍK</div><div class="info-value">Petr Novotný</div></div>
+                  <div><div class="info-label">TELEFON</div><div class="info-value">+420 602 123 456</div></div>
+                  <div><div class="info-label">PŘÍJEM VOZIDLA</div><div class="info-value">31. 12. 2026 · 08:15</div></div>
+                  <div><div class="info-label">PLÁNOVANÉ DOKONČENÍ</div><div class="info-value">31. 12. 2026 · 10:30</div></div>
+                  <div><div class="info-label">PŘIJAL</div><div class="info-value">Martin K.</div></div>
+                </div>
+                <div class="side-total"><span>Stav zakázky</span><span class="status pending">V práci</span></div>
+                <div style="padding:0 17px 16px"><button class="button" type="button" style="width:100%" id="create-sale">Převést do prodeje</button></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page" id="page-queue" aria-labelledby="queue-title">
+            <div class="page-heading">
+              <div><div class="eyebrow">Přehled odesílání</div><h1 id="queue-title">Fronta EET</h1><p class="subtitle">Kontrola stavu odeslaných a čekajících tržeb.</p></div>
+              <button class="button" type="button" id="refresh-queue">↻ Obnovit</button>
+            </div>
+            <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázková fronta.</strong> Zobrazené tržby jsou smyšlené. Produkční rozhraní by načítalo stav z EET Gateway; opakované odeslání má používat stejnou idempotentní identitu prodeje.</div></div>
+            <div class="stats">
+              <div class="card stat"><div class="stat-label">Dnes odesláno</div><div class="stat-value">36</div><div class="stat-detail">tržeb · demo data</div></div>
+              <div class="card stat"><div class="stat-label">Čeká na odeslání</div><div class="stat-value">1</div><div class="stat-detail">bez ztráty uložená tržba</div></div>
+              <div class="card stat"><div class="stat-label">Nejistý výsledek</div><div class="stat-value">1</div><div class="stat-detail">ověřit před dalším postupem</div></div>
+              <div class="card stat"><div class="stat-label">Chyby vstupu</div><div class="stat-value">0</div><div class="stat-detail">vyžadují opravu údajů</div></div>
+            </div>
+            <div class="card">
+              <div class="table-toolbar">
+                <div><div class="card-title">Nedávné tržby</div><div class="card-caption">Řazeno od nejnovější</div></div>
+                <div class="filters" aria-label="Filtrovat stav"><button type="button" class="filter active" data-filter="all">Vše</button><button type="button" class="filter" data-filter="pending">Čeká / nejisté</button><button type="button" class="filter" data-filter="error">Chyba</button></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tržba / ID</th><th>Čas</th><th>Částka</th><th>Stav EET</th><th>Poslední pokus</th><th></th></tr></thead>
+                  <tbody id="queue-rows">
+                    <tr data-status="pending"><td><div class="primary-cell">P-2026-00841</div><div class="secondary-cell">Petr Novotný · prodej dílů</div></td><td>31. 12. · 10:16</td><td class="primary-cell">4 980 Kč</td><td><span class="status pending">Nejistý výsledek</span></td><td>Timeout · 10:16:34</td><td><button class="button small" type="button" data-detail="P-2026-00841">Detail</button></td></tr>
+                    <tr data-status="pending"><td><div class="primary-cell">P-2026-00839</div><div class="secondary-cell">Anonymní · pneuservis</div></td><td>31. 12. · 09:42</td><td class="primary-cell">1 200 Kč</td><td><span class="status pending">Čeká na odeslání</span></td><td>Naplánováno</td><td><button class="button small" type="button" data-detail="P-2026-00839">Detail</button></td></tr>
+                    <tr data-status="success"><td><div class="primary-cell">P-2026-00838</div><div class="secondary-cell">Jana Dvořáková · díly</div></td><td>31. 12. · 09:17</td><td class="primary-cell">2 460 Kč</td><td><span class="status success">Přijato</span></td><td>Odpověď EET · 09:17:08</td><td><button class="button small" type="button" data-detail="P-2026-00838">Detail</button></td></tr>
+                    <tr data-status="success"><td><div class="primary-cell">P-2026-00837</div><div class="secondary-cell">Anonymní · oleje</div></td><td>31. 12. · 08:56</td><td class="primary-cell">890 Kč</td><td><span class="status success">Přijato</span></td><td>Odpověď EET · 08:56:11</td><td><button class="button small" type="button" data-detail="P-2026-00837">Detail</button></td></tr>
+                    <tr data-status="error"><td><div class="primary-cell">P-2026-00835</div><div class="secondary-cell">Demo zákazník · prodej</div></td><td>31. 12. · 08:21</td><td class="primary-cell">375 Kč</td><td><span class="status error">Neplatná data</span></td><td>Oprava pořadového čísla</td><td><button class="button small" type="button" data-detail="P-2026-00835">Detail</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="page-footer">Gateway tržbu uchovává a řídí opakované odeslání. Obsluha nemá při výpadku vytvářet duplicitní prodej.</p>
+          </section>
+          <p class="page-footer">Návrhový prototyp · žádné reálné osobní, skladové ani platební údaje</p>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      const products = [
+        { id: "tire", code: "BAR-POL5-2055516", name: "Pneumatika Barum Polaris 5", detail: "205/55 R16 · zimní · 91H", price: 1890, stock: "Skladem 4 ks", icon: "PNEU" },
+        { id: "oil", code: "MOB-ESP-5W30", name: "Motorový olej Mobil 1 ESP", detail: "5W-30 · 1 l", price: 349, stock: "Skladem 8 ks", icon: "OLEJ" },
+        { id: "brakes", code: "ATE-PAD-001", name: "Brzdové destičky ATE", detail: "Přední náprava · sada", price: 1640, stock: "Skladem 2 ks", icon: "BRZ" },
+        { id: "service", code: "SRV-PREZ-OS", name: "Přezutí a vyvážení kol", detail: "Pneuservis · osobní vůz · kompletní sada", price: 1200, stock: "Služba", icon: "SERV" },
+        { id: "filter", code: "MANN-CUK-26009", name: "Kabinový filtr MANN", detail: "Filtrace s aktivním uhlím", price: 620, stock: "Do 24 hodin", icon: "FILTR" },
+      ];
+      const cart = new Map([["tire", 1], ["service", 1]]);
+      const money = (amount) => `${new Intl.NumberFormat("cs-CZ").format(amount)} Kč`;
+      const itemCountLabel = (count) => `${count} ${count === 1 ? "položka" : count >= 2 && count <= 4 ? "položky" : "položek"}`;
+      const productList = document.querySelector("#product-list");
+      const cartLines = document.querySelector("#cart-lines");
+      const search = document.querySelector("#product-search");
+      const toast = document.querySelector("#toast");
+      let toastTimer;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      }
+
+      function renderProducts(query = "") {
+        const normalized = query.trim().toLocaleLowerCase("cs");
+        const shown = products.filter((product) =>
+          `${product.name} ${product.detail} ${product.code}`.toLocaleLowerCase("cs").includes(normalized),
+        );
+        document.querySelector("#product-count").textContent = `${shown.length} položek`;
+        productList.innerHTML = shown.length
+          ? shown.map((product) => `
+            <div class="product">
+              <div class="product-icon">${product.icon}</div>
+              <div><div class="product-name">${product.name}</div><div class="product-meta">${product.detail} · ${product.code}</div></div>
+              <div class="stock">${product.stock}</div>
+              <div class="price">${money(product.price)}<br><button class="button small" type="button" data-add="${product.id}" aria-label="Přidat ${product.name}">Přidat +</button></div>
+            </div>`).join("")
+          : '<div class="empty">Nic jsme nenašli. Zkuste jiný název, kód nebo rozměr.</div>';
+      }
+
+      function renderCart() {
+        const entries = [...cart.entries()];
+        const total = entries.reduce((sum, [id, quantity]) => sum + products.find((product) => product.id === id).price * quantity, 0);
+        cartLines.innerHTML = entries.length
+          ? entries.map(([id, quantity]) => {
+            const product = products.find((item) => item.id === id);
+            return `<div class="cart-line">
+              <div><div class="cart-item">${product.name}</div><div class="cart-sub">${product.detail}</div>
+                <div class="qty-controls"><button type="button" data-qty="${id}" data-delta="-1" aria-label="Odebrat jeden kus">−</button><span class="qty">${quantity} ks</span><button type="button" data-qty="${id}" data-delta="1" aria-label="Přidat jeden kus">+</button><button class="remove" type="button" data-remove="${id}" aria-label="Odebrat položku">×</button></div>
+              </div><div class="cart-price">${money(product.price * quantity)}</div>
+            </div>`;
+          }).join("")
+          : '<div class="empty-cart">Účtenka je prázdná.<br>Přidejte položku z katalogu.</div>';
+        document.querySelector("#subtotal").textContent = money(total);
+        document.querySelector("#total").textContent = money(total);
+        document.querySelector("#checkout").disabled = entries.length === 0;
+        document.querySelector(".cart .job-id").textContent = itemCountLabel(entries.reduce((sum, [, quantity]) => sum + quantity, 0));
+      }
+
+      function setPage(name) {
+        document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === `page-${name}`));
+        document.querySelectorAll(".nav [data-page]").forEach((button) => {
+          if (button.dataset.page === name) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        document.querySelector("#crumb-current").textContent = ({ sale: "Prodej", job: "Zakázka Z-2026-00184", queue: "Fronta EET" })[name];
+      }
+
+      document.querySelector(".nav").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-page]");
+        if (button) setPage(button.dataset.page);
+      });
+      document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => setPage(button.dataset.go)));
+      document.querySelectorAll("[data-query]").forEach((button) => button.addEventListener("click", () => {
+        search.value = button.dataset.query;
+        renderProducts(search.value);
+        search.focus();
+      }));
+      search.addEventListener("input", () => renderProducts(search.value));
+      productList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-add]");
+        if (!button) return;
+        cart.set(button.dataset.add, (cart.get(button.dataset.add) ?? 0) + 1);
+        renderCart();
+        showToast("Položka přidána na ukázkovou účtenku.");
+      });
+      cartLines.addEventListener("click", (event) => {
+        const qty = event.target.closest("[data-qty]");
+        const remove = event.target.closest("[data-remove]");
+        if (remove) cart.delete(remove.dataset.remove);
+        if (qty) {
+          const next = (cart.get(qty.dataset.qty) ?? 0) + Number(qty.dataset.delta);
+          if (next <= 0) cart.delete(qty.dataset.qty);
+          else cart.set(qty.dataset.qty, next);
+        }
+        renderCart();
+      });
+      document.querySelector("#clear-sale").addEventListener("click", () => {
+        cart.clear();
+        renderCart();
+        showToast("Ukázková účtenka byla vyprázdněna.");
+      });
+      document.querySelector("#checkout").addEventListener("click", () => {
+        showToast("Demo režim: žádná platba ani odeslání EET neproběhlo.");
+      });
+      document.querySelector("#change-customer").addEventListener("click", () => showToast("Výběr zákazníka by se napojil na evidenci zákazníků."));
+      document.querySelector("#finish-job").addEventListener("click", () => showToast("Demo režim: stav zakázky nebyl změněn."));
+      document.querySelector("#add-job-item").addEventListener("click", () => showToast("Výběr položky by se načetl z katalogu a skladu."));
+      document.querySelector("#create-sale").addEventListener("click", () => {
+        cart.clear();
+        cart.set("tire", 2);
+        cart.set("service", 1);
+        renderCart();
+        setPage("sale");
+        showToast("Předběžné položky zakázky vloženy do demo účtenky.");
+      });
+      document.querySelector("#refresh-queue").addEventListener("click", () => showToast("Demo režim: fronta nebyla načtena z EET Gateway."));
+      document.querySelector("#queue-rows").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-detail]");
+        if (button) showToast(`Detail tržby ${button.dataset.detail} by zobrazil historii pokusů z gateway.`);
+      });
+      document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((filter) => filter.classList.toggle("active", filter === button));
+        document.querySelectorAll("#queue-rows tr").forEach((row) => {
+          row.hidden = button.dataset.filter !== "all" && row.dataset.status !== button.dataset.filter;
+        });
+      }));
+
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>
