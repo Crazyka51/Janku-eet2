@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#172622">
+    <meta name="theme-color" content="#0f172a">
     <link rel="icon" href="data:,">
     <title>Autodíly Janků — pokladní prototyp</title>
     <style>
       :root {
         color-scheme: light;
-        --ink: #19241f;
-        --muted: #718078;
-        --line: #e5eae6;
-        --paper: #f5f7f5;
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --paper: #f8fafc;
         --white: #fff;
-        --forest: #193c31;
-        --forest-2: #285544;
-        --lime: #d4f06c;
+        --forest: #0f172a;
+        --forest-2: #1f2937;
+        --lime: #f59e0b;
         --amber: #a15c0b;
         --amber-bg: #fff3dc;
         --red: #a7332c;
@@ -33,7 +33,7 @@
       .app { min-height: 100vh; }
       .sidebar {
         position: fixed; inset: 0 auto 0 0; z-index: 3; display: flex; width: 244px;
-        flex-direction: column; padding: 24px 16px 16px; background: var(--forest); color: #f5f7f3;
+        flex-direction: column; padding: 24px 16px 16px; background: var(--forest); color: #f8fafc;
       }
       .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 28px; }
       .brand-mark {
@@ -41,29 +41,29 @@
         background: var(--lime); color: var(--forest); font-size: 13px; font-weight: 900; letter-spacing: -.06em;
       }
       .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .035em; }
-      .brand-sub { margin-top: 3px; color: #bac9c0; font-size: 10px; letter-spacing: .13em; }
-      .nav-label { padding: 0 10px 9px; color: #9fb2a7; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+      .brand-sub { margin-top: 3px; color: #cbd5e1; font-size: 10px; letter-spacing: .13em; }
+      .nav-label { padding: 0 10px 9px; color: #94a3b8; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
       .nav { display: grid; gap: 5px; }
       .nav button {
         display: flex; width: 100%; align-items: center; gap: 12px; border: 0; border-radius: 9px;
-        padding: 11px 12px; background: transparent; color: #d1ded6; text-align: left; font-size: 13px;
+        padding: 11px 12px; background: transparent; color: #e2e8f0; text-align: left; font-size: 13px;
       }
       .nav button:hover { background: #ffffff12; color: #fff; }
       .nav button[aria-current="page"] { background: #ffffff1a; color: #fff; font-weight: 700; }
       .nav-icon {
-        display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #a4b7aa66;
-        border-radius: 6px; color: #d4f06c; font-size: 10px; font-weight: 800;
+        display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #94a3b866;
+        border-radius: 6px; color: #f59e0b; font-size: 10px; font-weight: 800;
       }
-      .nav-count { margin-left: auto; border-radius: 99px; padding: 2px 7px; background: #f1bc5b; color: #382710; font-size: 10px; font-weight: 800; }
+      .nav-count { margin-left: auto; border-radius: 99px; padding: 2px 7px; background: #f59e0b; color: #382710; font-size: 10px; font-weight: 800; }
       .sidebar-bottom { margin-top: auto; }
       .register-card { margin: 14px 3px; border: 1px solid #ffffff20; border-radius: 10px; padding: 12px; background: #ffffff0a; }
-      .register-title { color: #aebfb5; font-size: 10px; }
+      .register-title { color: #cbd5e1; font-size: 10px; }
       .register-value { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 12px; font-weight: 700; }
       .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #8fe19c; box-shadow: 0 0 0 3px #8fe19c22; }
       .user { display: flex; align-items: center; gap: 10px; border-top: 1px solid #ffffff1c; padding: 15px 5px 2px; }
-      .avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #d8e7dd; color: var(--forest); font-size: 11px; font-weight: 800; }
+      .avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #fef3c7; color: var(--forest); font-size: 11px; font-weight: 800; }
       .user-name { font-size: 12px; font-weight: 700; }
-      .user-role { margin-top: 2px; color: #aebfb5; font-size: 10px; }
+      .user-role { margin-top: 2px; color: #cbd5e1; font-size: 10px; }
 
       .main { min-height: 100vh; margin-left: 244px; }
       .topbar {
@@ -73,11 +73,12 @@
       .crumb { color: var(--muted); font-size: 12px; }
       .top-actions { display: flex; align-items: center; gap: 18px; }
       .demo-label { border: 1px solid #f2d39b; border-radius: 99px; padding: 6px 10px; background: #fff8e9; color: #83500e; font-size: 10px; font-weight: 750; }
-      .date { color: #536159; font-size: 12px; }
+      .date { color: #4b5563; font-size: 12px; }
       .content { width: min(1440px, 100%); margin: 0 auto; padding: 30px 34px 46px; }
       .page { display: none; }
       .page.active { display: block; }
       .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+      .heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
       .eyebrow { margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
       h1 { margin: 0; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.045em; line-height: 1.12; }
       .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
@@ -86,10 +87,10 @@
         border: 1px solid var(--line); border-radius: 8px; padding: 0 13px; background: #fff; color: var(--ink);
         font-size: 12px; font-weight: 700; white-space: nowrap;
       }
-      .button:hover { border-color: #bdc9c1; background: #fbfcfb; }
-      .button.primary { border-color: var(--forest); background: var(--forest); color: #fff; }
-      .button.primary:hover { background: var(--forest-2); }
-      .button.lime { border-color: var(--lime); background: var(--lime); color: #203326; }
+      .button:hover { border-color: #cbd5e1; background: #f8fafc; }
+      .button.primary { border-color: #f59e0b; background: #f59e0b; color: #111827; }
+      .button.primary:hover { border-color: #f97316; background: #f97316; }
+      .button.lime { border-color: var(--lime); background: var(--lime); color: #111827; }
       .button.small { min-height: 30px; padding: 0 9px; font-size: 11px; }
       .button:disabled { cursor: not-allowed; opacity: .55; }
       .notice {
@@ -98,57 +99,68 @@
       }
       .notice strong { color: #51340e; }
       .notice-mark { display: grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border-radius: 50%; background: #f7e4be; font-size: 11px; font-weight: 900; }
-      .card { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 2px 7px #17262208; }
-      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0ed; padding: 15px 17px; }
+      .card { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 2px 7px #0f172a08; }
+      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e5e7eb; padding: 15px 17px; }
       .card-title { font-size: 13px; font-weight: 800; }
       .card-caption { margin-top: 4px; color: var(--muted); font-size: 11px; }
       .sale-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(315px, .8fr); align-items: start; gap: 18px; }
       .sale-left { display: grid; gap: 16px; }
       .search-wrap { position: relative; padding: 16px 17px; }
-      .search-icon { position: absolute; top: 28px; left: 30px; color: #849188; font-size: 15px; }
+      .search-icon { position: absolute; top: 28px; left: 30px; color: #6b7280; font-size: 15px; }
       .search {
-        width: 100%; height: 44px; border: 1px solid #dce3dd; border-radius: 8px; outline: 0;
+        width: 100%; height: 44px; border: 1px solid #d1d5db; border-radius: 8px; outline: 0;
         padding: 0 13px 0 39px; color: var(--ink); font-size: 13px;
       }
-      .search:focus { border-color: #7d9c87; box-shadow: 0 0 0 3px #315e4515; }
+      .search:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px #f59e0b33; }
       .quick-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
-      .tag-button { border: 1px solid #e5eae6; border-radius: 99px; padding: 5px 9px; background: #fff; color: #5d6b62; font-size: 10px; }
-      .tag-button:hover { border-color: #9db3a4; color: var(--forest); }
+      .tag-button { border: 1px solid #e5e7eb; border-radius: 99px; padding: 5px 9px; background: #fff; color: #4b5563; font-size: 10px; }
+      .tag-button:hover { border-color: #f59e0b; color: var(--forest); }
       .product-list { display: grid; }
       .product {
         display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; align-items: center; gap: 11px;
-        border-bottom: 1px solid #edf0ed; padding: 12px 16px;
+        border-bottom: 1px solid #e5e7eb; padding: 12px 16px;
       }
       .product:last-child { border-bottom: 0; }
-      .product-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #f0f4ef; color: var(--forest-2); font-size: 10px; font-weight: 850; }
+      .product-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #fff7ed; color: #9a3412; font-size: 10px; font-weight: 850; }
       .product-name { font-size: 12px; font-weight: 750; line-height: 1.35; }
       .product-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
       .stock { color: var(--green); font-size: 10px; white-space: nowrap; }
       .price { min-width: 84px; text-align: right; font-size: 12px; font-weight: 800; white-space: nowrap; }
       .product-list .empty { padding: 23px; color: var(--muted); font-size: 12px; text-align: center; }
       .customer-row { display: flex; align-items: center; gap: 11px; padding: 14px 17px; }
-      .customer-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #edf3ee; color: var(--forest); font-size: 11px; font-weight: 800; }
+      .customer-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #fff7ed; color: #9a3412; font-size: 11px; font-weight: 800; }
       .customer-name { font-size: 12px; font-weight: 750; }
       .customer-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
       .customer-row .button { margin-left: auto; }
       .cart { position: sticky; top: 18px; overflow: hidden; }
       .cart-lines { padding: 2px 17px; }
-      .cart-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; border-bottom: 1px solid #edf0ed; padding: 14px 0; }
+      .cart-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; border-bottom: 1px solid #e5e7eb; padding: 14px 0; }
       .cart-line:last-child { border-bottom: 0; }
       .cart-item { font-size: 12px; font-weight: 700; line-height: 1.4; }
       .cart-sub { color: var(--muted); font-size: 10px; }
       .cart-price { font-size: 12px; font-weight: 800; text-align: right; white-space: nowrap; }
       .qty-controls { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
       .qty-controls button { width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); font-size: 13px; line-height: 1; }
-      .qty { min-width: 14px; color: #56635b; font-size: 11px; text-align: center; }
+      .qty { min-width: 14px; color: #4b5563; font-size: 11px; text-align: center; }
       .remove { margin-left: 4px; border: 0 !important; color: #95635f !important; font-size: 12px !important; }
-      .cart-summary { border-top: 1px solid #edf0ed; padding: 13px 17px 16px; }
-      .summary-row { display: flex; justify-content: space-between; margin: 7px 0; color: #69776e; font-size: 11px; }
+      .cart-summary { border-top: 1px solid #e5e7eb; padding: 13px 17px 16px; }
+      .summary-row { display: flex; justify-content: space-between; margin: 7px 0; color: #6b7280; font-size: 11px; }
       .summary-row.total { margin-top: 12px; color: var(--ink); font-size: 15px; font-weight: 850; }
-      .vat-note { margin-top: 4px; color: #869189; font-size: 9px; text-align: right; }
+      .vat-note { margin-top: 4px; color: #6b7280; font-size: 9px; text-align: right; }
       .checkout { width: 100%; margin-top: 14px; min-height: 43px; font-size: 12px; }
-      .cart-footnote { margin: 9px 2px 0; color: #7b887f; font-size: 9px; line-height: 1.45; text-align: center; }
+      .cart-footnote { margin: 9px 2px 0; color: #6b7280; font-size: 9px; line-height: 1.45; text-align: center; }
       .empty-cart { padding: 25px 10px; color: var(--muted); font-size: 11px; text-align: center; }
+      .receipt-dialog { width: min(440px, calc(100% - 32px)); max-height: 90vh; border: 0; border-radius: 12px; padding: 0; color: var(--ink); box-shadow: 0 16px 48px #0f172a44; }
+      .receipt-dialog::backdrop { background: #0f172a99; }
+      .receipt-content { padding: 20px; }
+      .receipt-content h2 { margin: 0 0 6px; font-size: 19px; }
+      .receipt-note { color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px; font-size: 11px; line-height: 1.5; }
+      .receipt-meta { margin: 16px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+      .receipt-items { width: 100%; }
+      .receipt-items td { padding: 10px 0; }
+      .receipt-items td:last-child { text-align: right; white-space: nowrap; }
+      .receipt-total { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; font-weight: 800; }
+      .receipt-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0 20px 20px; }
 
       .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
       .stat { padding: 14px 16px; }
@@ -157,8 +169,8 @@
       .stat-detail { margin-top: 4px; color: var(--muted); font-size: 10px; }
       .table-wrap { overflow-x: auto; }
       table { width: 100%; border-collapse: collapse; text-align: left; }
-      th { padding: 11px 14px; background: #fafbfa; color: #738078; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-      td { border-top: 1px solid #edf0ed; padding: 13px 14px; font-size: 11px; vertical-align: middle; }
+      th { padding: 11px 14px; background: #f8fafc; color: #6b7280; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+      td { border-top: 1px solid #e5e7eb; padding: 13px 14px; font-size: 11px; vertical-align: middle; }
       .primary-cell { font-weight: 750; }
       .secondary-cell { margin-top: 4px; color: var(--muted); font-size: 9px; }
       .status { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 5px 8px; font-size: 9px; font-weight: 800; white-space: nowrap; }
@@ -166,32 +178,32 @@
       .status.success { background: var(--green-bg); color: var(--green); }
       .status.pending { background: var(--amber-bg); color: var(--amber); }
       .status.error { background: var(--red-bg); color: var(--red); }
-      .status.neutral { background: #eff2f0; color: #5d6962; }
+      .status.neutral { background: #f3f4f6; color: #4b5563; }
       .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; }
       .filters { display: flex; flex-wrap: wrap; gap: 6px; }
-      .filter { border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; background: #fff; color: #66736a; font-size: 10px; }
-      .filter.active { border-color: #b9cbbd; background: #eef4ef; color: var(--forest); font-weight: 750; }
+      .filter { border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; background: #fff; color: #6b7280; font-size: 10px; }
+      .filter.active { border-color: #fcd34d; background: #fffbeb; color: var(--forest); font-weight: 750; }
 
-      .back-link { border: 0; padding: 0; background: transparent; color: #607068; font-size: 11px; }
+      .back-link { border: 0; padding: 0; background: transparent; color: #4b5563; font-size: 11px; }
       .job-top { display: flex; align-items: center; gap: 10px; }
-      .job-id { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; color: #56635b; font-size: 10px; font-weight: 750; }
+      .job-id { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; color: #4b5563; font-size: 10px; font-weight: 750; }
       .job-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .72fr); gap: 16px; align-items: start; }
       .job-main { display: grid; gap: 15px; }
       .vehicle { display: flex; align-items: center; gap: 13px; padding: 18px; }
-      .vehicle-icon { display: grid; width: 50px; height: 50px; place-items: center; border-radius: 12px; background: #edf3ee; color: var(--forest); font-size: 11px; font-weight: 900; }
+      .vehicle-icon { display: grid; width: 50px; height: 50px; place-items: center; border-radius: 12px; background: #fff7ed; color: #9a3412; font-size: 11px; font-weight: 900; }
       .vehicle-title { font-size: 15px; font-weight: 800; }
       .vehicle-meta { margin-top: 5px; color: var(--muted); font-size: 10px; }
-      .plate { margin-left: auto; border: 1px solid #d6ded7; border-radius: 6px; padding: 7px 9px; background: #fafbfa; font-size: 11px; font-weight: 850; letter-spacing: .08em; white-space: nowrap; }
+      .plate { margin-left: auto; border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 9px; background: #f8fafc; font-size: 11px; font-weight: 850; letter-spacing: .08em; white-space: nowrap; }
       .timeline { display: grid; grid-template-columns: repeat(5, 1fr); padding: 19px 17px; }
-      .step { position: relative; color: #99a49c; font-size: 9px; text-align: center; }
-      .step:not(:last-child)::after { position: absolute; top: 8px; left: calc(50% + 11px); width: calc(100% - 22px); height: 2px; background: #e5eae6; content: ""; }
-      .step.done:not(:last-child)::after { background: #8cad96; }
-      .step-dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto 8px; border: 2px solid #dbe2dc; border-radius: 50%; background: white; }
+      .step { position: relative; color: #6b7280; font-size: 9px; text-align: center; }
+      .step:not(:last-child)::after { position: absolute; top: 8px; left: calc(50% + 11px); width: calc(100% - 22px); height: 2px; background: #e5e7eb; content: ""; }
+      .step.done:not(:last-child)::after { background: #f59e0b; }
+      .step-dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto 8px; border: 2px solid #d1d5db; border-radius: 50%; background: white; }
       .step.done .step-dot { border-color: var(--forest-2); background: var(--forest-2); box-shadow: inset 0 0 0 3px #fff; }
       .step.current { color: var(--forest); font-weight: 800; }
       .step.current .step-dot { border-color: #d08c29; background: #fff4df; box-shadow: 0 0 0 3px #f8edda; }
       .job-lines { padding: 0 17px; }
-      .job-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 14px; border-bottom: 1px solid #edf0ed; padding: 13px 0; }
+      .job-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 14px; border-bottom: 1px solid #e5e7eb; padding: 13px 0; }
       .job-line:last-child { border-bottom: 0; }
       .job-line-name { font-size: 11px; font-weight: 750; }
       .job-line-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
@@ -199,17 +211,22 @@
       .info-list { display: grid; gap: 13px; padding: 15px 17px; }
       .info-label { color: var(--muted); font-size: 9px; }
       .info-value { margin-top: 4px; font-size: 11px; font-weight: 700; }
-      .side-total { display: flex; justify-content: space-between; border-top: 1px solid #edf0ed; padding: 15px 17px; font-size: 12px; font-weight: 850; }
+      .side-total { display: flex; justify-content: space-between; border-top: 1px solid #e5e7eb; padding: 15px 17px; font-size: 12px; font-weight: 850; }
       .job-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-      .job-note { border-left: 3px solid #d9e6da; padding: 2px 0 2px 11px; color: #647168; font-size: 10px; line-height: 1.6; }
-      .page-footer { margin-top: 19px; color: #849087; font-size: 9px; text-align: center; }
+      .job-note { border-left: 3px solid #f59e0b; padding: 2px 0 2px 11px; color: #4b5563; font-size: 10px; line-height: 1.6; }
+      .page-footer { margin-top: 19px; color: #6b7280; font-size: 9px; text-align: center; }
       .toast {
         position: fixed; right: 22px; bottom: 20px; z-index: 5; max-width: min(390px, calc(100vw - 36px));
-        border: 1px solid #d8e0d9; border-radius: 10px; padding: 12px 15px; background: #fff;
-        box-shadow: 0 12px 32px #1b302522; color: var(--ink); font-size: 11px; line-height: 1.5;
+        border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 15px; background: #fff;
+        box-shadow: 0 12px 32px #0f172a22; color: var(--ink); font-size: 11px; line-height: 1.5;
         opacity: 0; pointer-events: none; transform: translateY(8px); transition: .18s ease;
       }
       .toast.show { opacity: 1; transform: translateY(0); }
+
+      @media print {
+        body > .app, body > .toast, .receipt-actions { display: none !important; }
+        .receipt-dialog[open] { position: static; width: 100%; max-width: none; max-height: none; margin: 0; box-shadow: none; }
+      }
 
       @media (max-width: 1060px) {
         .sidebar { width: 206px; }
@@ -293,7 +310,7 @@
           <section class="page active" id="page-sale" aria-labelledby="sale-title">
             <div class="page-heading">
               <div><div class="eyebrow">Pultový prodej</div><h1 id="sale-title">Nový prodej</h1><p class="subtitle">Najděte díl nebo službu a přidejte ji na účtenku.</p></div>
-              <button class="button" type="button" id="clear-sale">Zrušit prodej</button>
+              <div class="heading-actions"><button class="button" type="button" id="clear-sale">Zrušit prodej</button><button class="button primary" type="button" id="new-receipt">+ Nová stvrzenka</button></div>
             </div>
             <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Ukázkový prototyp.</strong> Položky, ceny i stav EET jsou smyšlené. Tato stránka není připojená ke skladu, platebnímu terminálu ani EET Gateway.</div></div>
             <div class="sale-layout">
@@ -321,14 +338,15 @@
                 </div>
               </div>
               <aside class="card cart" aria-label="Aktuální účtenka">
-                <div class="card-head"><div><div class="card-title">Aktuální účtenka</div><div class="card-caption">Prodej #P-2026-00842 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
+                <div class="card-head"><div><div class="card-title">Aktuální účtenka</div><div class="card-caption" id="receipt-number">Demo stvrzenka #DEMO-001 · rozpracováno</div></div><span class="job-id">2 položky</span></div>
                 <div class="cart-lines" id="cart-lines"></div>
                 <div class="cart-summary">
                   <div class="summary-row"><span>Mezisoučet</span><span id="subtotal"></span></div>
                   <div class="summary-row"><span>DPH</span><span>v cenách</span></div>
                   <div class="summary-row total"><span>Celkem</span><span id="total"></span></div>
                   <div class="vat-note">Orientační částka · demo</div>
-                  <button class="button primary checkout" type="button" id="checkout">Přejít k platbě <span aria-hidden="true">→</span></button>
+                  <button class="button primary checkout" type="button" id="preview-receipt">Vytvořit demo stvrzenku</button>
+                  <button class="button checkout" type="button" id="checkout">Přejít k platbě <span aria-hidden="true">→</span></button>
                   <p class="cart-footnote">Po potvrzení platby by aplikace předala tržbu EET Gateway s idempotentním klíčem.</p>
                 </div>
               </aside>
@@ -422,6 +440,16 @@
         </div>
       </main>
     </div>
+    <dialog class="receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+      <div class="receipt-content">
+        <h2 id="receipt-title">Náhled stvrzenky</h2>
+        <div class="receipt-note"><strong>DEMO – NEPLATNÝ DOKLAD.</strong> Platba ani odeslání do EET neproběhly. Údaje se nikam neukládají.</div>
+        <div class="receipt-meta"><strong>Autodíly Janků · ukázka</strong><br><span id="preview-number"></span><br><span id="preview-time"></span></div>
+        <table class="receipt-items" aria-label="Položky stvrzenky"><tbody id="receipt-items"></tbody></table>
+        <div class="receipt-total"><span>Celkem</span><span id="receipt-total"></span></div>
+      </div>
+      <div class="receipt-actions"><button class="button" type="button" id="close-receipt">Zavřít</button><button class="button primary" type="button" id="print-receipt">Vytisknout náhled</button></div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       const products = [
@@ -438,7 +466,13 @@
       const cartLines = document.querySelector("#cart-lines");
       const search = document.querySelector("#product-search");
       const toast = document.querySelector("#toast");
+      const receiptDialog = document.querySelector("#receipt-dialog");
+      let receiptSequence = 1;
       let toastTimer;
+
+      function receiptId() {
+        return `DEMO-${String(receiptSequence).padStart(3, "0")}`;
+      }
 
       function showToast(message) {
         toast.textContent = message;
@@ -480,6 +514,7 @@
         document.querySelector("#subtotal").textContent = money(total);
         document.querySelector("#total").textContent = money(total);
         document.querySelector("#checkout").disabled = entries.length === 0;
+        document.querySelector("#preview-receipt").disabled = entries.length === 0;
         document.querySelector(".cart .job-id").textContent = itemCountLabel(entries.reduce((sum, [, quantity]) => sum + quantity, 0));
       }
 
@@ -526,6 +561,36 @@
         renderCart();
         showToast("Ukázková účtenka byla vyprázdněna.");
       });
+      document.querySelector("#new-receipt").addEventListener("click", () => {
+        if (cart.size && !window.confirm("Rozpracovaná demo účtenka bude vymazána. Vytvořit novou stvrzenku?")) return;
+        cart.clear();
+        receiptSequence += 1;
+        document.querySelector("#receipt-number").textContent = `Demo stvrzenka #${receiptId()} · rozpracováno`;
+        document.querySelector(".customer-icon").textContent = "—";
+        document.querySelector(".customer-name").textContent = "Bez zákazníka";
+        document.querySelector(".customer-meta").textContent = "Zákazník není přiřazen";
+        search.value = "";
+        renderProducts();
+        renderCart();
+        search.focus();
+        showToast("Nová demo stvrzenka je připravena. Přidejte položky.");
+      });
+      document.querySelector("#preview-receipt").addEventListener("click", () => {
+        const items = document.querySelector("#receipt-items");
+        items.replaceChildren();
+        for (const [id, quantity] of cart) {
+          const product = products.find((item) => item.id === id);
+          const row = items.insertRow();
+          row.insertCell().textContent = `${product.name} · ${quantity} × ${money(product.price)}`;
+          row.insertCell().textContent = money(product.price * quantity);
+        }
+        document.querySelector("#preview-number").textContent = `Číslo: ${receiptId()}`;
+        document.querySelector("#preview-time").textContent = `Vytvořeno: ${new Date().toLocaleString("cs-CZ")}`;
+        document.querySelector("#receipt-total").textContent = document.querySelector("#total").textContent;
+        receiptDialog.showModal();
+      });
+      document.querySelector("#close-receipt").addEventListener("click", () => receiptDialog.close());
+      document.querySelector("#print-receipt").addEventListener("click", () => window.print());
       document.querySelector("#checkout").addEventListener("click", () => {
         showToast("Demo režim: žádná platba ani odeslání EET neproběhlo.");
       });
@@ -533,9 +598,13 @@
       document.querySelector("#finish-job").addEventListener("click", () => showToast("Demo režim: stav zakázky nebyl změněn."));
       document.querySelector("#add-job-item").addEventListener("click", () => showToast("Výběr položky by se načetl z katalogu a skladu."));
       document.querySelector("#create-sale").addEventListener("click", () => {
+        if (cart.size && !window.confirm("Rozpracovaná demo účtenka bude nahrazena položkami zakázky. Pokračovat?")) return;
         cart.clear();
         cart.set("tire", 2);
         cart.set("service", 1);
+        document.querySelector(".customer-icon").textContent = "PN";
+        document.querySelector(".customer-name").textContent = "Petr Novotný";
+        document.querySelector(".customer-meta").textContent = "Škoda Octavia · 1AB 2345";
         renderCart();
         setPage("sale");
         showToast("Předběžné položky zakázky vloženy do demo účtenky.");

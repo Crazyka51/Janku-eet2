@@ -2,6 +2,8 @@
 
 Samostatný klikací návrh tří částí provozního rozhraní: pultový prodej, detail servisní zakázky a fronta EET. Používá pouze ukázková data, nemá backend a nic neodesílá ani neukládá.
 
+V prodeji lze založit novou demo stvrzenku, přidat položky a zobrazit nebo vytisknout její náhled. Náhled je označen jako neplatný doklad, nepředstavuje platbu ani evidenci EET a po obnovení stránky se rozpracovaná data ztratí.
+
 Spuštění z kořene repozitáře:
 
 ```sh
@@ -12,6 +14,6 @@ Pak otevřete <http://localhost:4173>. Prototyp je záměrně oddělený od gate
 
 ## GitHub Pages
 
-Workflow `.github/workflows/pages.yml` publikuje tuto statickou stránku na <https://crazyka51.github.io/Janku-eet2/>, jakmile jsou Pages v repozitáři zapnuté. První nastavení vyžaduje v **Settings → Pages → Build and deployment** zvolit **GitHub Actions**; pak spusťte workflow **Deploy demo to GitHub Pages** z karty Actions. Další změny `index.html` na `main` se publikují automaticky.
+Adresa dema při současném nastavení Pages je <https://crazyka51.github.io/Janku-eet2/prototypes/autodily-janku/>; publikuje se z kořene větve `main`. Alternativní workflow `.github/workflows/pages.yml` publikuje prototyp na kořenové URL webu, pokud je v **Settings → Pages → Build and deployment** jako zdroj zvoleno **GitHub Actions**.
 
-Repozitář je soukromý, takže dostupnost Pages pro jeho zdroj vyžaduje plán GitHubu podporující Pages v soukromých repozitářích. Samotná publikovaná stránka je veřejná — nevkládejte do ní skutečné zákaznické, přihlašovací ani jiné neveřejné údaje.
+Publikovaná stránka je veřejná — nevkládejte do ní skutečné zákaznické, přihlašovací ani jiné neveřejné údaje.
